@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organisational &amp; Managerial Communication Quiz — LDC32101 · LUANAR</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0e16;
+  --surface: #161824;
+  --surface2: #1f2232;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #f0f0f5;
+  --muted: #8e92ad;
+  --accent: #3ddc84;
+  --accent2: #1fa65a;
+  --green: #2ecc7e;
+  --red: #ff5c6a;
+  --amber: #ffbb3d;
+  --pill-bg: rgba(61,220,132,0.13);
+  --pill-border: rgba(61,220,132,0.35);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 15px; line-height: 1.65; min-height: 100vh; }
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background-image: linear-gradient(rgba(61,220,132,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(61,220,132,0.035) 1px, transparent 1px);
+  background-size: 40px 40px; pointer-events: none; z-index: 0;
+}
+.wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
+.screen { display: none; animation: fadeUp 0.4s ease; }
+.screen.active { display: block; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
+nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+.nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 15px; letter-spacing: 0.05em; color: var(--accent); }
+.nav-logo span { color: var(--muted); font-weight: 400; }
+.nav-links { display: flex; gap: 6px; }
+.nav-btn { background: transparent; border: 1px solid var(--border2); color: var(--muted); padding: 6px 14px; border-radius: 40px; font-size: 12px; font-family: var(--font-body); cursor: pointer; transition: all 0.2s; }
+.nav-btn:hover, .nav-btn.active { border-color: var(--accent); color: var(--accent); background: var(--pill-bg); }
+.hero { padding: 60px 0 40px; }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--pill-bg); border: 1px solid var(--pill-border); color: var(--accent); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 14px; border-radius: 40px; margin-bottom: 28px; }
+.hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+h1 { font-family: var(--font-display); font-size: clamp(34px, 6vw, 54px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 18px; }
+h1 em { font-style: normal; color: var(--accent); }
+.hero-sub { font-size: 15px; color: var(--muted); max-width: 500px; margin-bottom: 36px; line-height: 1.7; }
+.hero-stats { display: flex; gap: 28px; margin-bottom: 40px; }
+.stat-n { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--text); }
+.stat-l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+.register-card { background: var(--surface); border: 1px solid var(--border2); border-radius: 16px; padding: 32px; margin-bottom: 40px; }
+.register-card h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.register-card p { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.form-row.full { grid-template-columns: 1fr; }
+label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+input { width: 100%; background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; color: var(--text); font-family: var(--font-body); font-size: 14px; padding: 10px 14px; outline: none; transition: border-color 0.2s; }
+input:focus { border-color: var(--accent); }
+input::placeholder { color: var(--muted); }
+.topic-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.topic-toggle { background: var(--surface2); border: 1px solid var(--border2); color: var(--muted); padding: 6px 14px; border-radius: 40px; font-size: 12px; cursor: pointer; font-family: var(--font-body); transition: all 0.2s; }
+.topic-toggle.on { background: var(--pill-bg); border-color: var(--pill-border); color: var(--accent); }
+.btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-body); font-size: 14px; font-weight: 500; padding: 11px 22px; border-radius: 40px; cursor: pointer; border: none; transition: all 0.2s; }
+.btn-primary { background: var(--accent); color: #0d0e16; font-weight: 700; }
+.btn-primary:hover { background: #6ff0a8; transform: translateY(-1px); }
+.btn-ghost { background: transparent; border: 1px solid var(--border2); color: var(--muted); }
+.btn-ghost:hover { color: var(--text); background: var(--surface2); }
+.btn-sm { padding: 7px 16px; font-size: 13px; }
+.progress-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.progress-label { font-size: 12px; color: var(--muted); }
+.progress-score { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--accent); }
+.progress-track { height: 3px; background: var(--surface2); border-radius: 3px; margin-bottom: 28px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 3px; transition: width 0.5s cubic-bezier(0.4,0,0.2,1); }
+.q-card { background: var(--surface); border: 1px solid var(--border2); border-radius: 16px; padding: 28px 28px 20px; margin-bottom: 16px; }
+.q-section-tag { display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); background: var(--pill-bg); border: 1px solid var(--pill-border); padding: 3px 10px; border-radius: 40px; margin-bottom: 14px; }
+.q-text { font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.4; color: var(--text); margin-bottom: 22px; }
+.options { display: grid; gap: 9px; }
+.opt-btn { display: flex; align-items: flex-start; gap: 12px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 10px; padding: 13px 16px; text-align: left; cursor: pointer; width: 100%; font-family: var(--font-body); font-size: 14px; color: var(--text); transition: all 0.2s; line-height: 1.5; }
+.opt-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(61,220,132,0.07); }
+.opt-btn:disabled { cursor: default; }
+.opt-letter { min-width: 24px; height: 24px; border-radius: 6px; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: var(--muted); font-family: var(--font-display); flex-shrink: 0; margin-top: 1px; }
+.opt-btn.correct { border-color: var(--green); background: rgba(46,204,126,0.08); }
+.opt-btn.correct .opt-letter { background: var(--green); color: #0d0e16; }
+.opt-btn.wrong { border-color: var(--red); background: rgba(255,92,106,0.08); }
+.opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+.feedback-box { border-radius: 10px; padding: 14px 16px; font-size: 13px; line-height: 1.65; margin-bottom: 14px; display: none; }
+.feedback-box.correct { background: rgba(46,204,126,0.1); border: 1px solid rgba(46,204,126,0.3); color: #7ef0b0; }
+.feedback-box.wrong { background: rgba(255,92,106,0.1); border: 1px solid rgba(255,92,106,0.3); color: #ffa0a8; }
+.feedback-box strong { display: block; margin-bottom: 4px; font-family: var(--font-display); font-size: 13px; }
+.discussion-section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; display: none; }
+.discussion-section h4 { font-family: var(--font-display); font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+.comments-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; max-height: 260px; overflow-y: auto; }
+.comment { background: var(--surface2); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+.comment-author { font-weight: 500; color: var(--accent); font-size: 12px; margin-bottom: 3px; }
+.comment-text { color: var(--text); line-height: 1.5; }
+.comment-time { font-size: 10px; color: var(--muted); margin-top: 4px; }
+.comment-input-row { display: flex; gap: 8px; }
+.comment-input-row input { flex: 1; }
+.no-comments { font-size: 12px; color: var(--muted); font-style: italic; }
+.quiz-nav { display: flex; align-items: center; justify-content: space-between; }
+.result-hero { text-align: center; padding: 60px 0 40px; }
+.result-ring { width: 140px; height: 140px; border-radius: 50%; background: conic-gradient(var(--accent) var(--pct, 0%), var(--surface2) 0%); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; box-shadow: 0 0 40px rgba(61,220,132,0.22); }
+.result-ring-inner { width: 108px; height: 108px; border-radius: 50%; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.result-pct { font-family: var(--font-display); font-size: 32px; font-weight: 800; }
+.result-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.result-title { font-family: var(--font-display); font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+.result-sub { color: var(--muted); max-width: 440px; margin: 0 auto 32px; font-size: 14px; line-height: 1.65; }
+.result-breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 36px; }
+.breakdown-card { background: var(--surface); border: 1px solid var(--border2); border-radius: 12px; padding: 18px; text-align: center; }
+.breakdown-n { font-family: var(--font-display); font-size: 28px; font-weight: 700; }
+.breakdown-n.green { color: var(--green); } .breakdown-n.red { color: var(--red); } .breakdown-n.amber { color: var(--amber); }
+.breakdown-l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-top: 4px; }
+.lb-card { background: var(--surface); border: 1px solid var(--border2); border-radius: 16px; overflow: hidden; margin-bottom: 24px; }
+.lb-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.lb-header h3 { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+.lb-row { display: flex; align-items: center; gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--border); transition: background 0.15s; }
+.lb-row:last-child { border-bottom: none; }
+.lb-row:hover { background: var(--surface2); }
+.lb-rank { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--muted); width: 28px; text-align: center; flex-shrink: 0; }
+.lb-rank.gold { color: #ffd700; } .lb-rank.silver { color: #c0c0c0; } .lb-rank.bronze { color: #cd7f32; }
+.lb-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 13px; font-weight: 700; flex-shrink: 0; }
+.lb-info { flex: 1; }
+.lb-name { font-size: 14px; font-weight: 500; }
+.lb-meta { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.lb-score-wrap { text-align: right; }
+.lb-score { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--accent); }
+.lb-pct { font-size: 11px; color: var(--muted); }
+.lb-empty { padding: 36px 24px; text-align: center; color: var(--muted); font-size: 13px; }
+.badge { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 40px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+.badge-you { background: rgba(61,220,132,0.15); color: var(--accent); border: 1px solid var(--pill-border); }
+.text-muted { color: var(--muted); } .text-center { text-align: center; } .flex-gap { display: flex; gap: 10px; flex-wrap: wrap; }
+::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+@media(max-width: 560px) { .form-row { grid-template-columns: 1fr; } .result-breakdown { grid-template-columns: 1fr 1fr; } h1 { font-size: 30px; } .q-text { font-size: 16px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="nav-logo">LDC32101<span>/communication</span></div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="showScreen('home')">Quiz</button>
+      <button class="nav-btn" onclick="showScreen('leaderboard')">Leaderboard</button>
+    </div>
+  </nav>
+
+  <div id="screen-home" class="screen active">
+    <div class="hero">
+      <div class="hero-tag">LDC32101 · Organisation &amp; Managerial Communication · LUANAR</div>
+      <h1>Organisational <em>Communication</em><br>Quiz</h1>
+      <p class="hero-sub">Exam-style questions on technical writing and proposals, business letters, memos, CVs, meetings, agendas and minutes, press releases, organisational communication channels, networks and barriers.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-n" id="stat-q">0</div><div class="stat-l">Questions</div></div>
+        <div class="stat"><div class="stat-n" id="stat-t">0</div><div class="stat-l">Topics</div></div>
+        <div class="stat"><div class="stat-n" id="stat-players">0</div><div class="stat-l">Attempts</div></div>
+      </div>
+    </div>
+    <div class="register-card">
+      <h2>Register to start</h2>
+      <p>Your name and score will appear on the LDC32101 leaderboard.</p>
+      <div class="form-row">
+        <div><label for="inp-name">Full name</label><input type="text" id="inp-name" placeholder="e.g. Leo Mbamera"></div>
+        <div><label for="inp-reg">Reg. number</label><input type="text" id="inp-reg" placeholder="e.g. 2501013**"></div>
+      </div>
+      <div class="form-row full">
+        <div>
+          <label>Filter topics (tap to deselect)</label>
+          <div class="topic-grid" id="topic-grid"></div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()" style="width:100%;justify-content:center;margin-top:4px">Start quiz →</button>
+    </div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div style="padding-top: 24px;">
+      <div class="progress-header">
+        <span class="progress-label" id="prog-label">Question 1</span>
+        <span class="progress-score" id="prog-score">0 pts</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      <div class="q-card">
+        <div class="q-section-tag" id="q-section"></div>
+        <div class="q-text" id="q-text"></div>
+        <div class="options" id="options"></div>
+      </div>
+      <div class="feedback-box" id="feedback"></div>
+      <div class="discussion-section" id="discussion-section">
+        <h4>💬 Group discussion</h4>
+        <div class="comments-list" id="comments-list"></div>
+        <div class="comment-input-row">
+          <input type="text" id="comment-input" placeholder="Add your thought…" maxlength="200" onkeydown="if(event.key==='Enter')postComment()">
+          <button class="btn btn-ghost btn-sm" onclick="postComment()">Post</button>
+        </div>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" onclick="showScreen('home')">← Exit</button>
+        <button class="btn btn-primary" id="next-btn" onclick="nextQ()" style="display:none">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-result" class="screen">
+    <div class="result-hero">
+      <div class="result-ring" id="result-ring">
+        <div class="result-ring-inner">
+          <div class="result-pct" id="result-pct">0%</div>
+          <div class="result-label">score</div>
+        </div>
+      </div>
+      <div class="result-title" id="result-title">Well done!</div>
+      <div class="result-sub" id="result-sub"></div>
+      <div class="result-breakdown">
+        <div class="breakdown-card"><div class="breakdown-n green" id="bd-correct">0</div><div class="breakdown-l">Correct</div></div>
+        <div class="breakdown-card"><div class="breakdown-n red" id="bd-wrong">0</div><div class="breakdown-l">Wrong</div></div>
+        <div class="breakdown-card"><div class="breakdown-n amber" id="bd-total">0</div><div class="breakdown-l">Total</div></div>
+      </div>
+      <div class="flex-gap" style="justify-content:center">
+        <button class="btn btn-ghost" onclick="restartQuiz()">Retry</button>
+        <button class="btn btn-primary" onclick="showScreen('leaderboard')">View leaderboard →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-leaderboard" class="screen">
+    <div style="padding-top: 32px;">
+      <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 800; margin-bottom: 6px;">Leaderboard</h2>
+      <p class="text-muted" style="font-size: 13px; margin-bottom: 28px;">LDC32101 — Organisational Communication rankings.</p>
+      <div class="lb-card">
+        <div class="lb-header"><h3>Top scores</h3><span class="text-muted" style="font-size:12px" id="lb-count">0 attempts</span></div>
+        <div id="lb-rows"></div>
+      </div>
+      <div class="text-center"><button class="btn btn-ghost" onclick="showScreen('home')">Take the quiz →</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── QUESTION BANK — built from LDC32101 lecture slides ─────────────────
+const RAW = [
+ {
+  "s": "Technical Writing",
+  "q": "Which statement best defines technical writing?",
+  "correct": "Formal written communication conveying specific information on a technical subject to a specific audience for a specific purpose",
+  "wrong": [
+   "Informal personal writing that expresses the author's own feelings about a subject to a broad audience of friends and relatives",
+   "Creative writing that entertains readers with imaginative stories set in agricultural, health or environmental settings worldwide",
+   "Spoken communication that explains technical procedures to staff during meetings, workshops and short training sessions on site"
+  ],
+  "exp": "Technical writing is formal, objective and aimed at a specific audience and purpose. It critically evaluates evidence and is presented in a clear, precise and accurately referenced manner."
+ },
+ {
+  "s": "Technical Writing",
+  "q": "A student writes a document that responds to a call from a donor requesting funding for a malaria study. Which purpose of technical writing does this serve?",
+  "correct": "To propose",
+  "wrong": [
+   "To inform",
+   "To instruct",
+   "To entertain"
+  ],
+  "exp": "The three purposes are to inform (reports), to instruct (procedures, manuals) and to propose (respond to requests for proposals)."
+ },
+ {
+  "s": "Technical Writing",
+  "q": "Which of the following is an example of technical writing meant mainly to INSTRUCT?",
+  "correct": "A user's manual explaining how to operate a maize sheller",
+  "wrong": [
+   "A progress report describing activities completed in the last quarter",
+   "A concept note asking a funder to support a new project idea",
+   "A journal article reporting the results of a completed experiment"
+  ],
+  "exp": "Manuals and procedures instruct. Reports and articles inform; proposals and concept notes propose."
+ },
+ {
+  "s": "Technical Writing",
+  "q": "Which is the correct order of the steps in technical writing?",
+  "correct": "Planning, research, structure, write/revise/edit, professional editing, revise and publish",
+  "wrong": [
+   "Research, planning, write/revise/edit, structure, then publish and finally professional editing",
+   "Planning, write/revise/edit, research, structure, professional editing, then revise and publish",
+   "Structure, planning, research, publish, write/revise/edit, then professional editing and revision"
+  ],
+  "exp": "You plan and design first, then collect information, structure it, write and revise, undergo professional editing (and possibly peer review), then revise, proofread and publish."
+ },
+ {
+  "s": "Research Proposal",
+  "q": "What is the main purpose of a research proposal?",
+  "correct": "To convince others the project is worthwhile and that you have the competence and a work plan to complete it",
+  "wrong": [
+   "To report the final results of a study that has already been completed, analysed and written up in full detail",
+   "To summarise what other researchers have already found without proposing any new work of your own to do",
+   "To record the minutes of meetings held while the research is being carried out in the field by the team"
+  ],
+  "exp": "A proposal is a request for sponsorship or approval. It must show that the problem is significant, the approach is likely to yield results, and the investigator is the right person to carry it out."
+ },
+ {
+  "s": "Research Proposal",
+  "q": "Which statement about the abstract of a proposal is correct?",
+  "correct": "It summarises the research problem, objectives, significance and methodology of the whole research",
+  "wrong": [
+   "It introduces the broad research area and explains the history of the topic in detail",
+   "It lists all references used in the document in alphabetical order for the reader",
+   "It gives the full results and discussion in at least three pages of text for the reader"
+  ],
+  "exp": "The abstract summarises the whole research (often 150–250 words) and is NOT aimed at introducing the research area. In a report it also includes the findings, conclusion and recommendations."
+ },
+ {
+  "s": "Research Proposal",
+  "q": "A student's problem statement says only: 'Poor performance in science is bad for Malawi.' What is the main weakness?",
+  "correct": "It does not describe a specific, factual problem backed by literature and a gap",
+  "wrong": [
+   "It is too long and includes too many references from different authors and districts",
+   "It uses the first person and lists the researcher's objectives at the end of it",
+   "It gives the title of the study but not the general objective of the study"
+  ],
+  "exp": "A problem statement is a clear factual description of the issue, citing at least three references, showing what is known, where studies disagree and the gap your study addresses."
+ },
+ {
+  "s": "Research Proposal",
+  "q": "In the example problem statement on Community Day Secondary Schools, the author justifies the study by:",
+  "correct": "Showing contradictions in earlier studies and noting no study has been done in the Central Division",
+  "wrong": [
+   "Proving that unqualified teachers are the only cause of poor performance in every division of the country",
+   "Stating that facilities have no effect on performance and ignoring the views of the earlier authors cited",
+   "Listing the schools in the Central Division together with the number of students enrolled in each school"
+  ],
+  "exp": "The example cites studies that blame different causes, shows they disagree and identifies a gap (the Central Division) that the new study will fill."
+ },
+ {
+  "s": "Research Proposal",
+  "q": "Which objective is written correctly for a BSc research proposal?",
+  "correct": "To analyse the school-related factors that affect students' performance in Science",
+  "wrong": [
+   "Analysing school factors, home factors, community factors, teacher factors and government factors",
+   "The researcher will try to find out whether students are doing well or doing badly",
+   "Why do school-related factors affect students' performance in Science subjects?"
+  ],
+  "exp": "Objectives use verb infinitives (to examine, to analyse) and should not exceed three for a BSc study. Option C is a research question; option B is not a precise objective."
+ },
+ {
+  "s": "Research Proposal",
+  "q": "According to the lecture, which terms should be defined in the 'Definition of Terms' section?",
+  "correct": "Specialised, controversial or ambiguous terms, and these are used consistently throughout the writing",
+  "wrong": [
+   "Every word in the title and abstract, however simple or common those words may happen to be",
+   "Only the names of the authors cited in the proposal together with their home institutions",
+   "Obvious terms, because readers may otherwise misunderstand the document as they read through it"
+  ],
+  "exp": "Do not define obvious terms. Define specialised, controversial or ambiguous ones, since a term may have different meanings in different contexts."
+ },
+ {
+  "s": "Research Proposal",
+  "q": "A literature review should be done BEFORE the title and problem statement because it:",
+  "correct": "Identifies gaps in existing knowledge, which your study should address at least one of",
+  "wrong": [
+   "Provides the final results that the researcher will report at the end of the study itself",
+   "Allows the researcher to copy the objectives of earlier studies word for word each time",
+   "Replaces the need for a methodology section and for any data collection in the field"
+  ],
+  "exp": "A critical review shows what is known, strengths and weaknesses of earlier studies, contradictions and the gap that justifies your research."
+ },
+ {
+  "s": "Research Proposal",
+  "q": "A researcher wants an in-depth understanding of why farmers abandon a project, using a small sample and focus group discussions. Which design fits best?",
+  "correct": "Qualitative, using an interview guide with semi-structured questions",
+  "wrong": [
+   "Quantitative, using a structured questionnaire with a large sample",
+   "Quantitative, using predetermined questions that will be generalised",
+   "Experimental, using numbers only and no interviews with respondents"
+  ],
+  "exp": "Qualitative: text based, in-depth, small sample, not generalisable (focus groups, key informant interviews). Quantitative: number based, large sample, structured questionnaires, generalisable."
+ },
+ {
+  "s": "Research Proposal",
+  "q": "A student writes: 'Respondents will be busy during the semester, so I will use a short questionnaire to save their time.' This belongs under:",
+  "correct": "Limitations of the study",
+  "wrong": [
+   "Ethical considerations",
+   "Statement of the problem",
+   "Definition of terms"
+  ],
+  "exp": "Limitations identify potential weaknesses and say how their effect on findings will be minimised."
+ },
+ {
+  "s": "Research Proposal",
+  "q": "Which of these is NOT listed as an ethical consideration for human research participants?",
+  "correct": "Payment for every participant taking part",
+  "wrong": [
+   "Informed consent from each participant",
+   "Voluntary participation by every person",
+   "Confidentiality of the respondents' details"
+  ],
+  "exp": "Ethical considerations: informed consent, voluntary participation, restricted use of deception, debriefing and confidentiality."
+ },
+ {
+  "s": "Properties of Technical Writing",
+  "q": "A paragraph in a report begins with a topic sentence, and the supporting sentences develop it. Which property is being achieved?",
+  "correct": "Unity",
+  "wrong": [
+   "Coherence",
+   "Formality",
+   "Numbering"
+  ],
+  "exp": "Unity is the oneness of details and facts: group ideas about the same point in one paragraph, starting with a topic sentence."
+ },
+ {
+  "s": "Properties of Technical Writing",
+  "q": "Which of the following helps to achieve COHERENCE?",
+  "correct": "Using linkers such as moreover, furthermore and finally to move smoothly from one idea to the next",
+  "wrong": [
+   "Placing ideas about different points in one very long paragraph without any breaks at all",
+   "Avoiding transition words so that sentences stand alone and are not connected to each other",
+   "Writing in the first person and using slang so that the reader feels at ease while reading"
+  ],
+  "exp": "Coherence is the logical agreement of sentences and paragraphs. Linkers and signposts show the direction of reasoning."
+ },
+ {
+  "s": "Properties of Technical Writing",
+  "q": "A writer says: 'In my opinion, farmers are lazy.' Which property of technical writing is violated?",
+  "correct": "Judgement (objectivity)",
+  "wrong": [
+   "Unity (oneness of ideas)",
+   "Numbering (use of numerals)",
+   "Honesty (use of citations)"
+  ],
+  "exp": "Avoid personal opinion; let facts speak, use reliable up-to-date sources and triangulate evidence. Opinions are biased and subjective."
+ },
+ {
+  "s": "Properties of Technical Writing",
+  "q": "Which in-text citation follows the recommended APA style for a source with more than two authors?",
+  "correct": "A recent study found a possible genetic cause of alcoholism (Pauling et al., 2005)",
+  "wrong": [
+   "A recent study found a possible genetic cause of alcoholism, Pauling et al 2005.",
+   "A recent study found a possible genetic cause of alcoholism [Pauling and others, 2005].",
+   "A recent study found a possible genetic cause of alcoholism (Pauling, 2005, et al)."
+  ],
+  "exp": "Honesty means acknowledging borrowed statements through correct in-text citations and a reference list. 'et al.' is used for multiple authors."
+ },
+ {
+  "s": "Properties of Technical Writing",
+  "q": "A report says: 'We didn't find lots of drought-resistant maize, yah.' The main problem is with:",
+  "correct": "Formality: it uses slang, contractions and the first person",
+  "wrong": [
+   "Numbering: it does not use numerals in the expressions",
+   "Unity: it has no topic sentence to guide the reader",
+   "Coherence: it lacks linkers and a concluding statement"
+  ],
+  "exp": "Formal writing retains dignity: full sentences, impersonal forms and no slang or contractions like 'didn't'."
+ },
+ {
+  "s": "Properties of Technical Writing",
+  "q": "Which sentence follows the numbering rules in the lecture?",
+  "correct": "Seventy-two thousand ink cartridges are sold every day.",
+  "wrong": [
+   "72,000 ink cartridges are sold every day.",
+   "Only three of the 20 test tubes was usable, so 5 cm was measured.",
+   "A total of 34 percent of respondents refused."
+  ],
+  "exp": "Words for any number that starts a sentence (except years). Numerals for percentages (34%) and numbers followed by precise units (5 cm). Words for numbers 0–9 otherwise."
+ },
+ {
+  "s": "Business Writing & Letters",
+  "q": "A business letter differs from a memo because a business letter is mainly used for:",
+  "correct": "External communication, whereas memos are used for internal communication",
+  "wrong": [
+   "Internal communication, whereas memos are used for external communication",
+   "Oral communication, whereas memos are used for written communication",
+   "Social messages only, whereas memos are used for all official messages"
+  ],
+  "exp": "Business letters go to other organisations, customers or prospective employees; memos are for communication within an organisation."
+ },
+ {
+  "s": "Business Writing & Letters",
+  "q": "Which of the following is an example of CONCISENESS in a letter?",
+  "correct": "'I apply for promotion…' instead of 'I would like to apply for promotion…'",
+  "wrong": [
+   "'I am writing this letter to tell you that I am applying for promotion…'",
+   "'I wish to put forward my application for the promotion that was advertised…'",
+   "'I would like to take this opportunity to apply for the promotion…'"
+  ],
+  "exp": "Conciseness avoids wordy expressions and repetition without losing completeness. The reader already knows you are writing."
+ },
+ {
+  "s": "Business Writing & Letters",
+  "q": "The tone of a letter is 'active voice'. Which sentence is in the active voice?",
+  "correct": "You will note that the invoice has been paid.",
+  "wrong": [
+   "It will be noted that the invoice has been paid.",
+   "The invoice is noted to be paid.",
+   "It is noted that payment was received."
+  ],
+  "exp": "Active voice is more direct and personal. Passive voice may be used where the identity of the person is not important."
+ },
+ {
+  "s": "Business Writing & Letters",
+  "q": "Which pairing of salutation and complimentary close is correct?",
+  "correct": "Dear Sir/Madam, … Yours faithfully",
+  "wrong": [
+   "Dear Sir/Madam, … Yours sincerely",
+   "Dear Miss Jane Brooks, … Yours faithfully",
+   "Dear Jane, … Respectfully yours,"
+  ],
+  "exp": "Use Yours faithfully with 'Dear Sir/Madam' and Yours sincerely when you know the person's name. Both are followed by a comma."
+ },
+ {
+  "s": "Business Writing & Letters",
+  "q": "In a formal business letter, the subject line is normally:",
+  "correct": "Written in bold and underlined",
+  "wrong": [
+   "Written in light italics and placed at the bottom",
+   "Omitted because the body states the purpose",
+   "Written in capital letters and placed before the date"
+  ],
+  "exp": "Parts: sender address, date, recipient address, salutation, subject line (bold, underlined), body, complimentary close, signature block, enclosure line, distribution line."
+ },
+ {
+  "s": "Business Writing & Letters",
+  "q": "In a job application letter, the FIRST paragraph should:",
+  "correct": "State where the job was advertised, say you are applying and give brief personal information",
+  "wrong": [
+   "List your hobbies, interests and the names of your referees in full for the employer to read",
+   "Make an appeal for a positive response and state clearly when you would be ready to start",
+   "Describe all of your qualifications, starting with the lowest one and ending with the highest"
+  ],
+  "exp": "Paragraph 1: reference, purpose, personal information. Paragraph 2: interest and suitability. Paragraph 3: qualifications, experience. Referees, then expectations. Keep the letter to one page."
+ },
+ {
+  "s": "Memos & CVs",
+  "q": "Which of these parts is NOT required in a memorandum?",
+  "correct": "Salutation and complimentary close",
+  "wrong": [
+   "The 'To' and 'From' lines of the memo",
+   "The date on which the memo is written",
+   "The subject line that gives the topic"
+  ],
+  "exp": "Memoranda do not need an inside address, salutation or complimentary close. They use To, From, Date and Subject (subject always last) and may use a REF and CC."
+ },
+ {
+  "s": "Memos & CVs",
+  "q": "An HR manager answers a staff member's request for compassionate leave by a memo that offers unpaid leave or advance leave. Which feature of memos does this show?",
+  "correct": "Memos are used for internal communication and can respond to a staff request",
+  "wrong": [
+   "Memos are used only for announcements to customers who are outside the company",
+   "Memos must always include an inside address and a complimentary close at the end",
+   "Memos are legally the same as the minutes of a formal meeting of the directors"
+  ],
+  "exp": "The sample memo is internal: it refers to a previous memo and gives the company's decision and options in a courteous style."
+ },
+ {
+  "s": "Memos & CVs",
+  "q": "On a CV, qualifications and employment experience are normally listed:",
+  "correct": "Education from the highest first; employment from the most recent (or relevant) first",
+  "wrong": [
+   "Education from the lowest first; employment from the oldest to the most recent one",
+   "Education from the oldest first; employment from the most recent to the oldest one",
+   "Education from the most recent first; employment from the lowest rank to the highest"
+  ],
+  "exp": "CV sections: personal details, educational qualifications, employment experience, skills, publications, references (two or three who can speak positively)."
+ },
+ {
+  "s": "Meetings",
+  "q": "What is a quorum?",
+  "correct": "The minimum number of people who must be present for a meeting to be considered valid",
+  "wrong": [
+   "The maximum number of people who are allowed to sit inside the meeting room",
+   "The list of items that will be discussed by the members at the meeting itself",
+   "The person who chairs the meeting and also records every decision made at it"
+  ],
+  "exp": "Formal meetings need a quorum under the constitution, articles of association or standing orders; decisions made without one may not be valid."
+ },
+ {
+  "s": "Meetings",
+  "q": "What is the main difference between formal and informal meetings?",
+  "correct": "Formal meetings follow procedures laid down in constitutions or standing orders",
+  "wrong": [
+   "Formal meetings never keep any minutes, whereas informal meetings always keep minutes",
+   "Formal meetings are held only outdoors, whereas informal ones are held in offices",
+   "Formal meetings are always oral only, whereas informal ones are always written down"
+  ],
+  "exp": "The dividing line is thin; informal meetings may use a quorum, agenda and minutes, but they are not bound by constitutional procedures."
+ },
+ {
+  "s": "Meetings",
+  "q": "At an Annual General Meeting (AGM):",
+  "correct": "All shareholders are invited and must be given at least 21 days' notice before the date",
+  "wrong": [
+   "Only directors attend and seven days' notice is given before the meeting date",
+   "Only the board attends, and notice of the meeting is optional in all cases",
+   "All staff attend and notice is given orally on the same day of the meeting"
+  ],
+  "exp": "AGMs are held once a year to assess the organisation's trading. Statutory meetings are required by law; board meetings are held as often as needed."
+ },
+ {
+  "s": "Meetings",
+  "q": "For which type of meeting is written notice most desirable?",
+  "correct": "Formal private meetings, sent to every person entitled to attend",
+  "wrong": [
+   "Informal meetings, as oral notice is often enough for such gatherings",
+   "Chance conversations between colleagues in the corridor outside offices",
+   "Any meeting where the date and venue have not yet been decided upon"
+  ],
+  "exp": "The notice must give the type, place, day, date and time and be given early enough for recipients to attend."
+ },
+ {
+  "s": "Meetings",
+  "q": "Which of these is a role of the chairperson?",
+  "correct": "Ensuring there is a quorum and controlling the meeting according to the standing orders",
+  "wrong": [
+   "Preparing and distributing the minutes to all members after each of the meetings held",
+   "Booking the room and sending out the notices well before the date of the meeting day",
+   "Recording the proceedings accurately and following up on decisions after the meeting"
+  ],
+  "exp": "The chairperson takes business in agenda order, guides the debate, ascertains the sense of the meeting and ensures decisions are properly recorded. The secretary handles notices, agenda, minutes and administration."
+ },
+ {
+  "s": "Meetings",
+  "q": "At the start of an effective meeting, the correct order is:",
+  "correct": "Attendance, review of the agenda, then review and approval of the previous minutes",
+  "wrong": [
+   "Approval of previous minutes, attendance, then review and approval of the agenda",
+   "Review of the agenda, adjournment, then review and approval of previous minutes",
+   "Matters arising, attendance, then the closing remarks of the chairperson to start"
+  ],
+  "exp": "After approving minutes, matters arising discuss what has happened on previous decisions."
+ },
+ {
+  "s": "Meetings",
+  "q": "A meeting keeps postponing an item that cannot be effectively addressed. What does the lecture advise?",
+  "correct": "Defer the item but document an action item to prevent repeated deferral",
+  "wrong": [
+   "Remove the item from the agenda altogether and never raise it again at any meeting",
+   "Extend the meeting for as long as it takes to address the item fully today",
+   "Let the secretary decide privately without recording the matter anywhere at all"
+  ],
+  "exp": "During the meeting: stick to the agenda, take minutes, defer items that cannot be addressed (with an action item) and adjourn if needed."
+ },
+ {
+  "s": "Agenda & Minutes",
+  "q": "An agenda is:",
+  "correct": "A written communication inviting members to a meeting and listing the items to be discussed",
+  "wrong": [
+   "A record of the decisions that were made at a meeting which has already been held and closed",
+   "A report prepared by the secretary and signed by all the members who attended the meeting",
+   "A speech given by the chairperson at the opening of a meeting to welcome all the members"
+  ],
+  "exp": "The agenda guides the chairperson and lets attendees prepare. 'Any Other Business' (AOB) may be the last item."
+ },
+ {
+  "s": "Agenda & Minutes",
+  "q": "Minutes of a formal meeting primarily record:",
+  "correct": "The decisions reached, not everything that was discussed",
+  "wrong": [
+   "Every word that was spoken by every member during the meeting",
+   "Only the names of the members who attended the meeting",
+   "Only the conclusions of the chairperson's opening talk today"
+  ],
+  "exp": "Minutes are a brief report of the meeting. Once signed by the chairperson at the next meeting, they are legally binding and may be used as evidence in court."
+ },
+ {
+  "s": "Agenda & Minutes",
+  "q": "When are the minutes of a formal meeting signed by the chairperson?",
+  "correct": "At the next meeting, after the members approve them as a correct record of the meeting",
+  "wrong": [
+   "At the end of the same meeting, before anyone has left the meeting room",
+   "Before the meeting, as soon as the agenda has been prepared by the secretary",
+   "Never, because only the secretary's signature is required on the minutes"
+  ],
+  "exp": "A correction (e.g. MK12,000 to MK120,000) can be made at the next meeting before approval; after signing, minutes may not be altered."
+ },
+ {
+  "s": "Agenda & Minutes",
+  "q": "Minutes are usually written in:",
+  "correct": "The passive form or third person, in reported speech",
+  "wrong": [
+   "The first person, in direct speech and with quotations",
+   "The second person, in commands directed at members",
+   "The present tense, in slang and informal language"
+  ],
+  "exp": "Minutes are accurate, clear and concise with systematic numbering of decisions, e.g. 3/6/19."
+ },
+ {
+  "s": "Agenda & Minutes",
+  "q": "Which kind of minutes records only the main points and exact wording of decisions, typically for AGMs and statutory meetings?",
+  "correct": "Minutes of resolution",
+  "wrong": [
+   "Verbatim minutes",
+   "Minutes of narration",
+   "Minutes of attendance"
+  ],
+  "exp": "Verbatim minutes are word for word (e.g. court reporting). Minutes of narration summarise discussion, reports, actions and decisions."
+ },
+ {
+  "s": "Agenda & Minutes",
+  "q": "Which feature distinguishes MINUTES OF NARRATION from minutes of resolution?",
+  "correct": "They give a concise summary of discussions, reports received and decisions",
+  "wrong": [
+   "They record only the exact wording of the single resolution that was passed",
+   "They record every word that was spoken by members, as in a court of law",
+   "They list only the names of those who were absent from the meeting held"
+  ],
+  "exp": "The photocopier example shows narration (the report, benefits, discussion, decision) versus resolution (it was resolved that the photocopier be purchased)."
+ },
+ {
+  "s": "Press Release",
+  "q": "A press release should be:",
+  "correct": "No longer than one side of A4, typed (double-spaced where possible) and in the third person",
+  "wrong": [
+   "At least three pages long, handwritten and written in the first person",
+   "Written with the key points underlined and with no contact details at all",
+   "A private letter to one reporter and not meant for any of the other media"
+  ],
+  "exp": "Do not underline; the editorial team may italicise. Include 'Press Release' as the heading, a headline of about 20 words or less, a date and contact details after the word END."
+ },
+ {
+  "s": "Press Release",
+  "q": "Which set of questions should the introductory paragraph of a press release answer?",
+  "correct": "What, who (and target audience), where, when, why and how people can participate",
+  "wrong": [
+   "Which staff member wrote it, how much it cost and which printer printed all copies",
+   "Whether the editor likes it, how many readers it will reach and what it will cost",
+   "Which competitor is worse, what the firm's profits are and who may complain about it"
+  ],
+  "exp": "The introduction should stand on its own and summarise the information and action."
+ },
+ {
+  "s": "Press Release",
+  "q": "An embargo date on a press release means that:",
+  "correct": "The media must wait until that date or condition has been met before publishing it",
+  "wrong": [
+   "The press release is cancelled and may no longer be used by the media again",
+   "The press release is to be published immediately by every newspaper and station",
+   "The press release has expired and must be updated before it is used again"
+  ],
+  "exp": "'For Immediate Release (Embargo date)' tells the media when it may release the information."
+ },
+ {
+  "s": "Organisational Communication",
+  "q": "Organisational communication is best defined as:",
+  "correct": "Giving and receiving information, opinions and ideas inside or outside the organisation so they are clearly understood",
+  "wrong": [
+   "Sending orders from managers to staff in writing and receiving no feedback from the staff or the customers concerned",
+   "Discussing personal matters between workers during break times only, without involving the management of the organisation",
+   "Advertising the products of the organisation to customers on radio and in newspapers only, and nothing else at all"
+  ],
+  "exp": "Efficiency, productivity and profitability depend on effective internal and external communication."
+ },
+ {
+  "s": "Organisational Communication",
+  "q": "Which of the following is an example of a MEDIUM rather than a CHANNEL of communication?",
+  "correct": "Oral communication",
+  "wrong": [
+   "Email (electronic)",
+   "Printed leaflets",
+   "A fax machine"
+  ],
+  "exp": "A medium is the means of communication (oral, written, non-verbal); a channel is the means of transmission (electronic, printed)."
+ },
+ {
+  "s": "Organisational Communication",
+  "q": "Which is an ADVANTAGE of oral communication?",
+  "correct": "It provides quick feedback and saves time and money",
+  "wrong": [
+   "It leaves a permanent record that can be used as legal evidence",
+   "It is the best way to delegate authority in a legally binding way",
+   "It keeps messages confidential because nobody else can hear them"
+  ],
+  "exp": "Oral: quick feedback, saves time, powerful for persuasion. Written: permanent record, legal validity, less distortion, but slow and lacks personal touch."
+ },
+ {
+  "s": "Organisational Communication",
+  "q": "Which is a DISADVANTAGE of written communication?",
+  "correct": "It is slow, time consuming and unsuitable for people who read poorly",
+  "wrong": [
+   "It is a poor way of keeping records and has no legal value at all in the organisation",
+   "It cannot be used for delegation of authority in the organisation at all",
+   "It is quickly forgotten because it leaves no permanent record of the message"
+  ],
+  "exp": "Written communication provides a permanent record and is authoritative/legal, but it is slow and lacks personal touch."
+ },
+ {
+  "s": "Organisational Communication",
+  "q": "A manager must tell a staff member bad news involving complex information. According to the lecture, which medium is NOT appropriate?",
+  "correct": "A verbal message only, such as a quick phone call",
+  "wrong": [
+   "A written letter, followed up by a meeting with the staff member",
+   "A confidential memo that is sealed in an envelope for the person",
+   "A private face-to-face discussion with notes of the main points"
+  ],
+  "exp": "Verbal communication is not appropriate for complex information or bad news; consider recipient and sender, confidentiality, cost, urgency, distance and resources."
+ },
+ {
+  "s": "Directions & Networks",
+  "q": "A deputy head of department sends a report to the head of department. This is:",
+  "correct": "Upward vertical communication",
+  "wrong": [
+   "Downward vertical communication",
+   "Horizontal communication",
+   "Diagonal communication"
+  ],
+  "exp": "Vertical communication flows upward or downward between levels. Upward: suggestions, opinions, grievances, reports, applications for leave."
+ },
+ {
+  "s": "Directions & Networks",
+  "q": "Two deans of faculty exchange information to coordinate a joint activity. This is:",
+  "correct": "Horizontal communication, between people of the same rank",
+  "wrong": [
+   "Vertical communication, between a superior and a subordinate",
+   "Diagonal communication, between different levels and sections",
+   "Informal communication through the grapevine network"
+  ],
+  "exp": "Horizontal communication coordinates tasks, solves problems, shares information and resolves conflicts, often through committees, seminars and conferences."
+ },
+ {
+  "s": "Directions & Networks",
+  "q": "A finance officer (junior) in one department communicates directly with the head of procurement in another department. This is:",
+  "correct": "Diagonal communication, across different levels and different sections of the organisation",
+  "wrong": [
+   "Vertical communication, within the same department and level of work",
+   "Horizontal communication, within the same level and the same section",
+   "Upward communication, within the same section of the department"
+  ],
+  "exp": "Diagonal communication relies on cooperation, goodwill and respect since there is often no obvious line of authority."
+ },
+ {
+  "s": "Directions & Networks",
+  "q": "Formal communication differs from informal communication because formal communication:",
+  "correct": "Takes place through official channels prescribed by the organisation, with records kept",
+  "wrong": [
+   "Takes place through the grapevine network, and the origin of its messages is not known to all",
+   "Takes place only between workers who are friends outside work, and satisfies social needs",
+   "Is always oral, and no record of it is ever kept by any organisation at all in a file"
+  ],
+  "exp": "Formal networks are vertical, horizontal and diagonal. Informal communication satisfies social needs and meets unanticipated needs."
+ },
+ {
+  "s": "Directions & Networks",
+  "q": "Which statement about the grapevine is supported by the lecture?",
+  "correct": "It is often 75–95% accurate and signals how healthy the formal communication channels are",
+  "wrong": [
+   "It is always completely false and so it has no value for managers at all in a company",
+   "It is always 100% accurate and so it completely replaces the formal channels in use",
+   "It carries only good news and never carries any bad news in any organisation at all"
+  ],
+  "exp": "When formal channels fail, the grapevine carries organisational information. Managers can use it to test employee reactions to ideas."
+ },
+ {
+  "s": "Directions & Networks",
+  "q": "A bank hears rumours about restructuring; staff morale falls. What is the best first action by management, based on the lecture?",
+  "correct": "Communicate accurate information through formal channels to reduce the grapevine's influence",
+  "wrong": [
+   "Ignore the rumours completely, since the grapevine usually disappears by itself over time and quietly",
+   "Punish staff who talk about the rumours at work, to stop the grapevine from spreading any further",
+   "Communicate nothing at all until the restructuring has been fully completed and carried out in full"
+  ],
+  "exp": "An active grapevine spreads incomplete, false or exaggerated information, causing low morale and fear; management should carefully manage communication in times of uncertainty."
+ },
+ {
+  "s": "Directions & Networks",
+  "q": "Which is a DEMERIT of informal communication?",
+  "correct": "No responsibility can be pinpointed for misleading facts",
+  "wrong": [
+   "It follows formal lines and records every message in writing",
+   "It is slow and so it is not suitable for urgent issues",
+   "It is always dependable and can be used for decisions"
+  ],
+  "exp": "Demerits: no responsibility, unreliable information, and leakage of information harmful to the organisation."
+ },
+ {
+  "s": "Barriers to Communication",
+  "q": "A manager says, 'I knew what you'd say before you spoke,' and ignores the actual message. This barrier is:",
+  "correct": "Prejudgment",
+  "wrong": [
+   "Emotional response",
+   "Poor communication systems",
+   "Language"
+  ],
+  "exp": "We often hear what we want to hear, conditioned by background knowledge and experience."
+ },
+ {
+  "s": "Barriers to Communication",
+  "q": "A sender is very angry about a topic. Which advice is given for this barrier?",
+  "correct": "Wait for a while before trying to put the message across",
+  "wrong": [
+   "Send the message immediately, before the anger has a chance to fade",
+   "Send the message to everyone in the organisation at once",
+   "Ask the receiver to reply immediately and in writing too"
+  ],
+  "exp": "Communication cannot succeed when a person is highly emotional; insecurity, fear and anger distort messages."
+ },
+ {
+  "s": "Barriers to Communication",
+  "q": "An agricultural officer uses technical jargon when speaking to farmers who do not know it. This is a barrier of:",
+  "correct": "Language",
+  "wrong": [
+   "Non-verbal signals",
+   "Listening",
+   "Relationships"
+  ],
+  "exp": "Language barriers include foreign languages, dialects, accents and technical/specialist language; consider the audience."
+ }
+];
+
+// ─── ENGINE ──────────────────────────────────────────────────────────────────
+const TOPICS = [...new Set(RAW.map(q => q.s))];
+const AVATARS = ['#3ddc84','#2ecc7e','#3498db','#e67e22','#e74c3c','#1abc9c','#f39c12','#9b59b6','#16a085','#2980b9'];
+
+let activeTopics = new Set(TOPICS);
+let quiz = [], cur = 0, score = 0, answered = false;
+let currentUser = {name:'', reg:''};
+let leaderboard = JSON.parse(localStorage.getItem('ldc32101_comm_lb') || '[]');
+let comments = JSON.parse(localStorage.getItem('ldc32101_comm_cmt') || '{}');
+
+function saveComments(){ localStorage.setItem('ldc32101_comm_cmt', JSON.stringify(comments)); }
+function saveLB(){ localStorage.setItem('ldc32101_comm_lb', JSON.stringify(leaderboard)); }
+
+// Fisher–Yates shuffle (unbiased)
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+// Put the correct answer at slot `pos`; shuffle the wrong answers into the other slots
+function buildQ(raw, pos) {
+  const opts = shuffle(raw.wrong);
+  opts.splice(pos, 0, raw.correct);
+  return { s: raw.s, q: raw.q, opts, ans: pos, exp: raw.exp };
+}
+
+// Correct-answer slots are spread evenly over A/B/C/D, then shuffled — no streak rule, no pattern to exploit
+function buildQuiz(){
+  const filtered = shuffle(RAW.filter(q => activeTopics.has(q.s)));
+  const slots = shuffle(filtered.map((_, i) => i % 4));
+  quiz = filtered.map((r, i) => buildQ(r, slots[i]));
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if(id==='leaderboard'){ renderLB(); document.querySelectorAll('.nav-btn')[1].classList.add('active'); }
+  else document.querySelectorAll('.nav-btn')[0].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function buildTopicGrid(){
+  const g = document.getElementById('topic-grid');
+  g.innerHTML = '';
+  TOPICS.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'topic-toggle on';
+    b.textContent = t;
+    b.onclick = function(){
+      if(activeTopics.has(t)){
+        if(activeTopics.size === 1) return;
+        activeTopics.delete(t); b.className='topic-toggle';
+      } else {
+        activeTopics.add(t); b.className='topic-toggle on';
+      }
+    };
+    g.appendChild(b);
+  });
+}
+
+function updateStatPlayers(){ document.getElementById('stat-players').textContent = leaderboard.length; }
+
+function startQuiz(){
+  const name = document.getElementById('inp-name').value.trim();
+  const reg = document.getElementById('inp-reg').value.trim();
+  if(!name){ alert('Please enter your name.'); return; }
+  currentUser = { name, reg };
+  buildQuiz();
+  if(!quiz.length){ alert('Select at least one topic.'); return; }
+  cur = 0; score = 0; answered = false;
+  showScreen('quiz'); renderQ();
+}
+
+function renderQ(){
+  if(cur >= quiz.length){ endQuiz(); return; }
+  const q = quiz[cur];
+  document.getElementById('prog-fill').style.width = (cur / quiz.length * 100) + '%';
+  document.getElementById('prog-label').textContent = `Question ${cur+1} of ${quiz.length}`;
+  document.getElementById('prog-score').textContent = `${score} pts`;
+  document.getElementById('q-section').textContent = q.s;
+  document.getElementById('q-text').textContent = q.q;
+  const opts = document.getElementById('options');
+  opts.innerHTML = '';
+  ['A','B','C','D'].forEach((l,i) => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    const letter = document.createElement('span'); letter.className = 'opt-letter'; letter.textContent = l;
+    const text = document.createElement('span'); text.textContent = q.opts[i];
+    b.appendChild(letter); b.appendChild(text);
+    b.onclick = function(){ if(!answered) select(i, b); };
+    opts.appendChild(b);
+  });
+  document.getElementById('feedback').style.display = 'none';
+  document.getElementById('next-btn').style.display = 'none';
+  document.getElementById('discussion-section').style.display = 'none';
+  answered = false;
+  window.scrollTo(0,0);
+}
+
+function select(i, btn){
+  answered = true;
+  const q = quiz[cur];
+  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  const fb = document.getElementById('feedback');
+  if(i === q.ans){
+    btn.classList.add('correct'); score++;
+    fb.className = 'feedback-box correct';
+    fb.innerHTML = `<strong>✓ Correct!</strong>${escHtml(q.exp)}`;
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.opt-btn')[q.ans].classList.add('correct');
+    fb.className = 'feedback-box wrong';
+    fb.innerHTML = `<strong>✗ Not quite.</strong>${escHtml(q.exp)}`;
+  }
+  fb.style.display = 'block';
+  document.getElementById('next-btn').style.display = 'inline-flex';
+  document.getElementById('prog-score').textContent = `${score} pts`;
+  showDiscussion(cur);
+}
+
+function nextQ(){ cur++; renderQ(); }
+
+function showDiscussion(idx){
+  const key = `q_${quiz[idx].q.slice(0,30).replace(/\W+/g,'_')}`;
+  document.getElementById('discussion-section').style.display = 'block';
+  renderComments(key);
+  document.getElementById('comment-input').dataset.key = key;
+}
+
+function renderComments(key){
+  const list = document.getElementById('comments-list');
+  const c = comments[key] || [];
+  if(!c.length){ list.innerHTML = '<div class="no-comments">No discussion yet — be the first.</div>'; return; }
+  list.innerHTML = c.map(cm => `
+    <div class="comment">
+      <div class="comment-author">${escHtml(cm.name)}${cm.reg?' <span style="color:var(--muted);font-weight:400">· '+escHtml(cm.reg)+'</span>':''}</div>
+      <div class="comment-text">${escHtml(cm.text)}</div>
+      <div class="comment-time">${escHtml(cm.time)}</div>
+    </div>`).join('');
+  list.scrollTop = list.scrollHeight;
+}
+
+function postComment(){
+  const inp = document.getElementById('comment-input');
+  const key = inp.dataset.key, text = inp.value.trim();
+  if(!text) return;
+  if(!comments[key]) comments[key] = [];
+  const now = new Date();
+  comments[key].push({ name: currentUser.name, reg: currentUser.reg, text,
+    time: now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' · '+now.toLocaleDateString() });
+  saveComments(); inp.value = ''; renderComments(key);
+}
+
+function endQuiz(){
+  const total = quiz.length, pct = Math.round(score/total*100);
+  document.getElementById('result-ring').style.setProperty('--pct', pct+'%');
+  document.getElementById('result-pct').textContent = pct+'%';
+  document.getElementById('bd-correct').textContent = score;
+  document.getElementById('bd-wrong').textContent = total-score;
+  document.getElementById('bd-total').textContent = total;
+  let title, sub;
+  if(pct>=90){ title='Communication Pro! 🏆'; sub='Excellent grasp of technical and business writing, meetings and organisational communication. You are ready for the exam.'; }
+  else if(pct>=75){ title='Well done! ✅'; sub='Strong performance. Revisit the topics where you lost marks — proposal structure, minutes and communication networks are common exam areas.'; }
+  else if(pct>=60){ title='Good foundation. 📚'; sub='You know the basics. Review the parts of a business letter, the kinds of minutes and the vertical, horizontal and diagonal networks.'; }
+  else if(pct>=40){ title='Keep studying. 🔍'; sub='Go back through the slides: technical writing and proposals first, then business writing, meetings and organisational communication.'; }
+  else { title='Back to the notes. 📖'; sub='Re-read the lecture slides carefully, then retry. Focus on definitions, formats and the reasons behind each rule.'; }
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-sub').textContent = sub;
+  leaderboard.push({ name: currentUser.name, reg: currentUser.reg, score, total, pct,
+    time: new Date().toLocaleString(), color: AVATARS[Math.abs(hashStr(currentUser.name))%AVATARS.length] });
+  leaderboard.sort((a,b)=>b.pct-a.pct||b.score-a.score);
+  saveLB(); updateStatPlayers(); showScreen('result');
+}
+
+function restartQuiz(){
+  buildQuiz();
+  cur=0; score=0; answered=false; showScreen('quiz'); renderQ();
+}
+
+function renderLB(){
+  const rows = document.getElementById('lb-rows');
+  document.getElementById('lb-count').textContent = `${leaderboard.length} attempt${leaderboard.length!==1?'s':''}`;
+  if(!leaderboard.length){ rows.innerHTML='<div class="lb-empty">No attempts yet. Be the first!</div>'; return; }
+  const rc=['gold','silver','bronze'], re=['1st','2nd','3rd'];
+  rows.innerHTML = leaderboard.slice(0,20).map((e,i)=>{
+    const initials=e.name.split(' ').filter(Boolean).map(n=>n[0]).join('').toUpperCase().slice(0,2);
+    const isYou=currentUser.name&&e.name===currentUser.name;
+    return `<div class="lb-row">
+      <div class="lb-rank ${rc[i]||''}">${i<3?re[i]:i+1}</div>
+      <div class="lb-avatar" style="background:${e.color}22;color:${e.color}">${escHtml(initials)}</div>
+      <div class="lb-info">
+        <div class="lb-name">${escHtml(e.name)} ${isYou?'<span class="badge badge-you">you</span>':''}</div>
+        <div class="lb-meta">${e.reg?escHtml(e.reg)+' · ':''}${escHtml(e.time)}</div>
+      </div>
+      <div class="lb-score-wrap">
+        <div class="lb-score">${e.score}/${e.total}</div>
+        <div class="lb-pct">${e.pct}%</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function hashStr(s){ let h=0; for(let c of s){h=((h<<5)-h)+c.charCodeAt(0);h|=0;} return h; }
+function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+document.getElementById('stat-q').textContent = RAW.length;
+document.getElementById('stat-t').textContent = TOPICS.length;
+buildTopicGrid();
+updateStatPlayers();
+</script>
+</body>
+</html>
